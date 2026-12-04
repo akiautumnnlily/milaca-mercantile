@@ -18,6 +18,10 @@
   .tagline { font-size: 25px; color: #16294d; font-style: italic; margin-top: 2px; }
   .powered { font-size: 20px; color: #6b5a1e; margin-top: 4px; }
   .weather { position: absolute; top: 14px; right: 16px; background: #16294d; color: #f3d27a; font-size: 19px; font-weight: bold; padding: 10px 16px; border-radius: 999px; border: 2px solid #c9a227; }
+  .clockbar { text-align: center; background: #16294d; border-top: 3px solid #c9a227; border-bottom: 3px solid #c9a227; padding: 12px 10px; margin-top: 14px; }
+  .clockbar .cmain { font-size: 24px; font-weight: bold; color: #f3d27a; }
+  .clockbar .cothers { font-size: 16px; margin-top: 4px; color: #fdf6dd; }
+  @media (max-width: 700px) { .clockbar .cmain { font-size: 20px; } .clockbar .cothers { font-size: 14px; } }
   @media (max-width: 700px) { .weather { position: static; display: inline-block; margin-top: 12px; } }
   .flourish { display: block; width: 100%; height: 40px; background: rgba(255,255,255,0.5); }
   .hero { background: #16294d; color: #fdfaf2; padding: 36px 26px 42px; }
@@ -112,6 +116,8 @@
   <circle cx="200" cy="30" r="6" fill="#a63d50"/><circle cx="450" cy="16" r="6" fill="#a63d50"/>
   <circle cx="750" cy="16" r="6" fill="#a63d50"/><circle cx="1000" cy="28" r="6" fill="#a63d50"/>
 </svg>
+
+<div class="clockbar" id="clockbar"></div>
 
 <div class="hero">
   <div class="hero-grid">
@@ -307,6 +313,30 @@
       '<div class="dhours' + (closed ? ' closed' : '') + '">' + hours + '</div>' + note + '</div>';
   }
   document.getElementById('week').innerHTML = html;
+})();
+
+// ---------- Live date & US time zones (Central primary) ----------
+(function () {
+  function fmt(tz, opts) {
+    var o = { timeZone: tz };
+    for (var k in opts) o[k] = opts[k];
+    return new Intl.DateTimeFormat('en-US', o).format(new Date());
+  }
+  function tick() {
+    var el = document.getElementById('clockbar');
+    if (!el) return;
+    var main = fmt('America/Chicago', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) +
+      ' · ' + fmt('America/Chicago', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + ' Central';
+    var hm = { hour: 'numeric', minute: '2-digit' };
+    var others = 'Eastern ' + fmt('America/New_York', hm) +
+      ' · Mountain ' + fmt('America/Denver', hm) +
+      ' · Pacific ' + fmt('America/Los_Angeles', hm) +
+      ' · Alaska ' + fmt('America/Anchorage', hm) +
+      ' · Hawaii ' + fmt('Pacific/Honolulu', hm);
+    el.innerHTML = '<div class="cmain">' + main + '</div><div class="cothers">' + others + '</div>';
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 
 // ---------- Milaca weather (upper right) ----------
