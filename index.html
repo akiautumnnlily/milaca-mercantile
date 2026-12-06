@@ -13,8 +13,8 @@
   .tendril-right { right: 0; transform: scaleX(-1); }
   @media (max-width: 900px) { .tendril { display: none; } }
   .wrap { position: relative; z-index: 2; max-width: 1560px; margin: 0 auto; }
-  .topband { position: relative; background: rgba(255,255,255,0.5); text-align: center; padding: 14px 16px 0; }
-  .topband img { max-width: 540px; width: 88%; height: auto; }
+  .topband { position: relative; background: rgba(255,255,255,0.5); text-align: center; padding: 6px 16px 0; }
+  .topband img { height: 84px; width: auto; max-width: 92%; }
   .tagline { font-size: 25px; color: #16294d; font-style: italic; margin-top: 2px; }
   .powered { font-size: 20px; color: #6b5a1e; margin-top: 4px; }
   .weather { position: absolute; top: 14px; right: 16px; background: #16294d; color: #f3d27a; font-size: 19px; font-weight: bold; padding: 10px 16px; border-radius: 999px; border: 2px solid #c9a227; }
@@ -163,10 +163,20 @@
 
 <div class="topband">
   <div class="weather" id="weather">Milaca, MN · loading weather…</div>
-  <img src="logo.png" alt="Milaca Mercantile logo">
+  <img id="site-logo" src="logo.png" alt="Milaca Mercantile logo">
   <div class="tagline">Sell Authentic Items From Central Minnesota</div>
   <div class="powered">Milaca Mercantile is powered by NeurodYversity</div>
 </div>
+<script>
+/* SEASONAL LOGO RULE (Aki, Dec 6, 2026): the logo adapts to the seasons.
+   Holiday season (Nov 24 - Jan 6): the Christmas logo. Other seasons use
+   logo.png until Aki supplies that season's artwork. */
+(function () {
+  var d = new Date(), m = d.getMonth(), day = d.getDate();
+  var holiday = (m === 11) || (m === 10 && day >= 24) || (m === 0 && day <= 6);
+  if (holiday) { var l = document.getElementById('site-logo'); if (l) l.src = 'logo-christmas.png'; }
+})();
+</script>
 <svg class="flourish" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
   <path d="M0,10 C150,50 300,50 450,14 C600,-16 750,-16 900,14 C1050,44 1150,30 1200,12" fill="none" stroke="#7a8b5a" stroke-width="4"/>
   <path d="M0,22 C200,58 400,56 600,24 C800,-4 1000,6 1200,24" fill="none" stroke="#c9a227" stroke-width="3"/>
