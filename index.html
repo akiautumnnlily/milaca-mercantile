@@ -67,6 +67,15 @@
   .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
   .photos img { width: 100%; height: 340px; object-fit: cover; border-radius: 10px; border: 3px solid #c9a227; }
   @media (max-width: 620px) { .photos { grid-template-columns: 1fr; } }
+  .gtitle { font-size: 27px; color: #16294d; margin: 28px 0 4px; }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 10px; }
+  @media (max-width: 1000px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .gallery { grid-template-columns: 1fr; } }
+  .gallery figure { background: #ffffff; border: 2px solid #c9a227; border-radius: 10px; overflow: hidden; }
+  .gallery img { width: 100%; height: 260px; object-fit: cover; display: block; }
+  .gallery figcaption { padding: 10px 14px 13px; font-size: 19px; line-height: 1.4; }
+  .gallery figcaption strong { color: #16294d; display: block; font-size: 20px; margin-bottom: 2px; }
+  .storyq { font-style: italic; }
   footer { background: #16294d; color: #fdfaf2; text-align: center; padding: 30px 18px 38px; margin-top: 44px; font-size: 20px; }
   footer a { color: #f3d27a; }
 </style>
@@ -219,6 +228,129 @@
       <p>Milaca Mercantile is powered by NeurodYversity, supporting community participation and meaningful inclusion for individuals and families with special abilities — generations learning from each other, and every person's gifts valued and shared.</p>
     </div>
   </div>
+</section>
+
+<section>
+  <h2>📸 Through the Years at the Mercantile</h2>
+  <p>Every picture here is a <strong>real photo from our own Facebook page</strong> — our store, our vendors, and our community, from 2023 to today. No stock photos, no fakes: this is the real Mercantile, growing one booth at a time.</p>
+
+  <h3 class="gtitle">🏠 The Store</h3>
+  <div class="gallery">
+    <figure>
+      <img src="gallery/store-2023-front-daytime.jpg" alt="The Milaca Mercantile storefront with its black awning on a sunny day, 2023" loading="lazy">
+      <figcaption><strong>Our Storefront · 2023</strong>The black awning on 2nd Ave SW — the view that welcomes you in.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/store-2023-front-dusk.jpg" alt="The Milaca Mercantile storefront at dusk with a little snow on the sidewalk, 2023" loading="lazy">
+      <figcaption><strong>The Mercantile at Dusk · 2023</strong>End of a winter's day in downtown Milaca.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/store-2024-front-wide.jpg" alt="A wide view of the Milaca Mercantile storefront and sidewalk, 2024" loading="lazy">
+      <figcaption><strong>Sunshine on Main Street · 2024</strong>Our corner of downtown, bright and open.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/store-2024-entrance-fall.jpg" alt="The front entrance of Milaca Mercantile decorated for fall, 2024" loading="lazy">
+      <figcaption><strong>Fall at the Front Door · 2024</strong>The OPEN sign is out and the fall decorations are up.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/store-2023-clothing-racks.jpg" alt="Racks of colorful clothing inside Milaca Mercantile, 2023" loading="lazy">
+      <figcaption><strong>Color on the Racks · 2023</strong>Clothing for the whole family, right inside the front of the shop.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="gtitle">🕰️ Through the Years</h3>
+  <div class="gallery">
+    <figure>
+      <img src="gallery/years-2023-first-booths.jpg" alt="One of the first vendor booths taking shape inside the shop, 2023" loading="lazy">
+      <figcaption><strong>Taking Shape · 2023</strong>The first booths going up — a mannequin, fresh shelves, and big dreams.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/years-2023-jewelry-art-wall.jpg" alt="A wall of handmade jewelry and small framed art inside the shop, 2023" loading="lazy">
+      <figcaption><strong>Jewelry &amp; Art Wall · 2023</strong>Handmade jewelry and local art find their wall.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/years-2023-sweeping.jpg" alt="Sweeping the shop floor near the front door in the early days, 2023" loading="lazy">
+      <figcaption><strong>Getting Ready · 2023</strong>One sweep at a time — making the shop ready for neighbors.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/years-2024-man-cave.jpg" alt="The Man Cave booth with graphic tees and hoodies, 2024" loading="lazy">
+      <figcaption><strong>The Man Cave · 2024</strong>Lew's booth joins the Mercantile family.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/years-2024-framed-art.jpg" alt="A booth full of framed art, antiques and collectibles, 2024" loading="lazy">
+      <figcaption><strong>Art &amp; Antiques · 2024</strong>Framed pieces and treasures fill the walls.</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="gtitle">🎉 Events &amp; Community</h3>
+  <div class="gallery">
+    <figure>
+      <img src="gallery/events-2026-holidazzle-flyer.jpg" alt="The Holidazzle Shop Hop flyer for downtown Milaca, December 2026" loading="lazy">
+      <figcaption><strong>Holidazzle Shop Hop · 2026</strong>Downtown Milaca's holiday shop hop — Santa &amp; Mrs. Claus at The Bee Caffè.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/events-2026-storefront-framed.jpg" alt="The Milaca Mercantile storefront in a festive gold holiday frame" loading="lazy">
+      <figcaption><strong>Dressed for the Holidays</strong>Our storefront, all dressed up for the season.</figcaption>
+    </figure>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3>💛 “She ain't failing, she's thriving.”</h3>
+      <p class="storyq">“Her being here, she has thrived.”</p>
+      <p>— Heather, Catie's mom. Catie opened and closed the shop by herself, learned the till, and loves her work here. From our Facebook post, November 21, 2026.</p>
+    </div>
+    <div class="card">
+      <h3>🏀 Cheering On Our Communities</h3>
+      <p class="storyq">“Milaca Mercantile is cheering on the Milaca Wolves and Foley Falcons in today's Unified basketball game!”</p>
+      <p>Community • Inclusion • Teamwork. From our Facebook post, November 25, 2026.</p>
+    </div>
+    <div class="card">
+      <h3>🎁 Every Purchase Has a Purpose</h3>
+      <p class="storyq">“When you shop with us or give, you help make community participation possible — to create, to earn, and to belong as valued community members.”</p>
+      <p>Shop with Purpose. Give with Purpose. Build Community. From our Facebook post, December 1, 2026.</p>
+    </div>
+  </div>
+
+  <h3 class="gtitle">🧵 Our Vendors &amp; Their Products</h3>
+  <div class="gallery">
+    <figure>
+      <img src="gallery/vendors-2024-hello-kitty-booth.jpg" alt="A vendor booth with Hello Kitty bags and colorful gifts, 2024" loading="lazy">
+      <figcaption><strong>A Booth Full of Fun · 2024</strong>Hello Kitty and friends — gifts that make kids (and grown-ups) smile.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-giftcard-holders-1.jpg" alt="Handmade fabric gift card holders in Christmas prints by A-Doris-ble" loading="lazy">
+      <figcaption><strong>A-Doris-ble · Gift Card Holders</strong>Handmade fabric holders that turn a gift card into a present.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-giftcard-holders-2.jpg" alt="A green HO HO HO fabric gift card holder by A-Doris-ble" loading="lazy">
+      <figcaption><strong>A-Doris-ble · HO HO HO</strong>One of Doris's cheerful Christmas prints, stitched with love.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-soothing-drum-set.jpg" alt="The Soothing Drum steel tongue drum gift set with mallets and music book" loading="lazy">
+      <figcaption><strong>The Soothing Drum</strong>Our gentle 6-inch steel tongue drum — no lessons, no wrong notes.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-soothing-drum-teal.jpg" alt="The Soothing Drum in teal, close up" loading="lazy">
+      <figcaption><strong>The Soothing Drum in Teal</strong>Eleven notes arranged so everything you tap sounds beautiful.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-mary-kay-display.jpg" alt="Georgia's Mary Kay holiday display with gifts and stocking stuffers at the shop" loading="lazy">
+      <figcaption><strong>Georgia · Mary Kay</strong>Georgia Hughes's holiday display — pampering gifts and stocking stuffers.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-footsie-socks.jpg" alt="Footsie Roll fuzzy socks wrapped with a white bow at Georgia's Mary Kay booth" loading="lazy">
+      <figcaption><strong>Footsie Roll Socks</strong>Cozy fuzzy socks, wrapped and ready for a stocking.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2024-plush-pup.jpg" alt="A soft plush dog held in someone's hands at the shop, 2024" loading="lazy">
+      <figcaption><strong>A Plush Pup · 2024</strong>Soft friends looking for new homes.</figcaption>
+    </figure>
+    <figure>
+      <img src="gallery/vendors-2026-nyomi-pet-bag.jpg" alt="Nyomi the little black dog riding cozy in a heart-print pet carrier bag" loading="lazy">
+      <figcaption><strong>Nyomi Approved!</strong>Nyomi in the cozy pet bag — she never wants to get out. 💕</figcaption>
+    </figure>
+  </div>
+  <p style="margin-top:14px;">See what's new this week on <a class="big-link" href="https://www.facebook.com/MilacaMercantile">our Facebook page</a> — and come take your own pictures with us at 115 2nd Ave SW!</p>
 </section>
 
 
