@@ -78,6 +78,22 @@
   .storyq { font-style: italic; }
   footer { background: #16294d; color: #fdfaf2; text-align: center; padding: 30px 18px 38px; margin-top: 44px; font-size: 20px; }
   footer a { color: #f3d27a; }
+
+/* ---------- Pill navigation: pick what you need, no endless scrolling ---------- */
+.pillnav{position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:12px 8px; background:#fdf6e3; border-top:2px solid #c9a227; border-bottom:2px solid #c9a227; margin:14px 0 6px;}
+.pill{position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; background:#ffffff; border:2px solid #c9a227; border-radius:999px; padding:9px 20px 7px; cursor:pointer; font-family:inherit;}
+.pill .picon{font-size:30px; line-height:1.1;}
+.pill .plabel{font-size:16px; font-weight:700; color:#16294d;}
+.pill:hover{border-color:#16294d;}
+.pill.active{background:#16294d; border-color:#16294d;}
+.pill.active .plabel{color:#f3d27a;}
+.pill::after{content:attr(data-tip); position:absolute; top:calc(100% + 10px); left:50%; transform:translateX(-50%); background:#16294d; color:#fdf6e3; border:1px solid #c9a227; padding:9px 13px; border-radius:12px; font-size:15px; font-weight:400; line-height:1.35; text-align:center; width:max-content; max-width:230px; white-space:normal; opacity:0; pointer-events:none; transition:opacity .15s ease; z-index:80;}
+.pill:hover::after,.pill:focus-visible::after{opacity:1;}
+.view{display:none;}
+.view.active{display:block;}
+#view-home.active{display:block;}
+#view-home .hero-photo{max-height:38vh; object-fit:cover;}
+.pick-note{text-align:center; font-size:19px; color:#16294d; margin:10px 0 2px;}
 </style>
 </head>
 <body>
@@ -127,8 +143,20 @@
 </svg>
 
 <div class="clockbar" id="clockbar"></div>
+<nav class="pillnav" aria-label="Choose what you need">
+  <button class="pill active" data-go="home" data-tip="Start here — welcome, hours, and the big buttons"><span class="picon">🏠</span><span class="plabel">Home</span></button>
+  <button class="pill" data-go="new" data-tip="New at the shop — gift card holders, Nyomi's cozy pet bag, and Mary Kay with Georgia"><span class="picon">✨</span><span class="plabel">New</span></button>
+  <button class="pill" data-go="calendar" data-tip="This week at the Mercantile, plus events coming up"><span class="picon">📅</span><span class="plabel">Calendar</span></button>
+  <button class="pill" data-go="pictures" data-tip="Through the Years — real photos of our store, events, vendors, and community"><span class="picon">🖼️</span><span class="plabel">Pictures</span></button>
+  <button class="pill" data-go="vendors" data-tip="Meet our vendors, find their pages, and sell with us"><span class="picon">🏪</span><span class="plabel">Vendors</span></button>
+  <button class="pill" data-go="community" data-tip="Our whole community — NeurodYversity, No Victim Stands Alone, Clear Horizons, and more"><span class="picon">🤝</span><span class="plabel">Community</span></button>
+  <button class="pill" data-go="visit" data-tip="Hours, address, and what you will find when you come see us"><span class="picon">📍</span><span class="plabel">Visit</span></button>
+  <button class="pill" data-go="hello" data-tip="Say hello — message us on Messenger or send an email"><span class="picon">💬</span><span class="plabel">Hello</span></button>
+</nav>
+<p class="pick-note">👆 <strong>Pick a picture above</strong> — every part of our shop lives behind one of these buttons.</p>
 
-<div class="hero">
+
+<div class="hero view active" id="view-home" data-view="home">
   <div class="hero-grid">
     <img class="hero-photo" src="storefront.jpg" alt="The Milaca Mercantile storefront with its black awning">
     <div style="text-align:center;">
@@ -145,7 +173,7 @@
 </div>
 
 
-<section>
+<section class="view" data-view="new">
   <h2>🎁 New at the Shop — Super-Cute Gift Card Holders!</h2>
   <p>Handmade with love by <strong>A-Doris-ble</strong>, these fabric gift card holders turn a plain gift card into a present all by itself. Festive Christmas prints — wrapped presents, snowflakes, and a cheerful HO HO HO — each one stitched with a contrasting pocket corner. In the shop now, while they last!</p>
   <div class="photos">
@@ -154,7 +182,7 @@
   </div>
 </section>
 
-<section>
+<section class="view" data-view="new">
   <h2>🐾 Nyomi Approved — The Cozy Pet Bag!</h2>
   <p>Your pet will love this cozy bag! Soft, snuggly, and made for little companions who want to ride right by your side — just ask Nyomi, who never wants to get out. 💕 Carry your best friend in comfort and style — find yours at Milaca Mercantile!</p>
   <div class="photos">
@@ -162,7 +190,7 @@
   </div>
 </section>
 
-<section>
+<section class="view" data-view="new">
   <h2>💄 Mary Kay at Milaca Mercantile — with Georgia Hughes!</h2>
   <p>Pampering gifts for her — and MK Men care for him! 🎁 Shop with <strong>Georgia Hughes</strong>, Independent Beauty Consultant, right here at the Mercantile — and come in for stocking stuffers! 🧦</p>
   <video controls playsinline preload="metadata" style="width:100%;max-width:420px;border-radius:14px;display:block;margin:10px auto;">
@@ -171,12 +199,12 @@
   <p style="text-align:center;"><a class="btn btn-gold" href="https://www.marykay.com/georgia.hughes">💄 Shop Georgia's Mary Kay Site</a></p>
 </section>
 
-<section>
+<section class="view" data-view="calendar">
   <h2>📅 This Week at the Mercantile</h2>
   <div class="week" id="week"></div>
 </section>
 
-<section>
+<section class="view" data-view="visit">
   <h2>Come See Us · Find Something Special</h2>
   <div class="info-grid">
     <div class="hours-box">
@@ -194,7 +222,7 @@
   </div>
 </section>
 
-<section>
+<section class="view" data-view="vendors">
   <h2>Meet Our Vendors</h2>
   <ul class="vendors">
     <li>LBCrafty — Laura Bowden</li>
@@ -216,7 +244,7 @@
   </ul>
 </section>
 
-<section>
+<section class="view" data-view="calendar">
   <h2>Something Is Always Happening</h2>
   <div class="cards">
     <div class="card">
@@ -230,7 +258,7 @@
   </div>
 </section>
 
-<section>
+<section class="view" data-view="pictures">
   <h2>📸 Through the Years at the Mercantile</h2>
   <p>Every picture here is a <strong>real photo from our own Facebook page</strong> — our store, our vendors, and our community, from 2023 to today. No stock photos, no fakes: this is the real Mercantile, growing one booth at a time.</p>
 
@@ -354,7 +382,7 @@
 </section>
 
 
-<section>
+<section class="view" data-view="community">
   <h2>Our Whole Community</h2>
   <p style="margin-bottom:18px;">Milaca Mercantile is one part of a bigger circle of care. Everything important from all of our Facebook Pages lives here too — visit each one and be part of it.</p>
   <div class="cards">
@@ -387,13 +415,13 @@
   </div>
 </section>
 
-<section>
+<section class="view" data-view="vendors">
   <h2>Want to Sell With Us?</h2>
   <p>We welcome local makers, artists, collectors, and small businesses. Vendor spaces are available, with a special rate for Foley and Milaca high school students.</p>
   <p style="margin-top:12px;"><a class="big-link" href="https://muse.ai/s/milaca-mercantile-vendor-sign-up-xmxz6xp42m3spxm/9S55cnmhN54SrCgjiUGDsB1RgYVdgic4d06TLhw71H8">Become a vendor — sign up here</a></p>
 </section>
 
-<section>
+<section class="view" data-view="hello">
   <h2>Say Hello</h2>
   <p><a class="big-link" href="https://www.facebook.com/MilacaMercantile">Milaca Mercantile on Facebook</a> — see what's new in the shop.</p>
   <p style="margin:14px 0;">Questions about our vendors or our NeurodYversity programs? Send us a message — we love hearing from you.</p>
@@ -404,7 +432,7 @@
 </section>
 
 
-<section>
+<section class="view" data-view="vendors">
   <h2>Find Our Vendors Online</h2>
   <p>Some of our vendors have their own pages — go show them some love:</p>
   <ul class="vendors" style="margin-top:12px;">
@@ -516,5 +544,17 @@
 })();
 </script>
 
+
+<script>
+// ---------- Pill navigation ----------
+function showView(v){
+  document.querySelectorAll('.view').forEach(function(el){ el.classList.toggle('active', el.getAttribute('data-view')===v); });
+  document.querySelectorAll('.pill').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-go')===v); });
+  window.scrollTo(0,0);
+  try{ history.replaceState(null,'','#'+v); }catch(e){}
+}
+document.querySelectorAll('.pill').forEach(function(p){ p.addEventListener('click', function(){ showView(p.getAttribute('data-go')); }); });
+(function(){ var h=(location.hash||'').replace('#',''); if(h && document.querySelector('.view[data-view="'+h+'"]')){ showView(h); } })();
+</script>
 </body>
 </html>
