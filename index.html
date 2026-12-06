@@ -112,6 +112,20 @@
   .wxfx i { position:absolute; top:-4vh; display:block; border-radius:50%; background:#ffffff; opacity:.85; animation:wxfall linear infinite; }
   .wxfx.rain i { background:#9fc3e8; border-radius:6px; width:2px !important; }
   @keyframes wxfall { to { transform:translateY(108vh); } }
+
+  .layout { display:flex; gap:20px; align-items:flex-start; }
+  .sidenav { position:sticky; top:12px; display:flex; flex-direction:column; gap:9px; min-width:216px; max-width:216px; }
+  .sidenav .pill { width:100%; justify-content:flex-start; }
+  .sidenav .pill.priority { border:3px solid #c9a227; background:#fff8e1; box-shadow:0 0 0 3px rgba(201,162,39,.35); }
+  .navgroup { font-family:Georgia,'Times New Roman',serif; font-weight:700; color:#16294d; font-size:17px; margin:10px 2px 1px; border-bottom:2px solid #c9a227; padding-bottom:3px; }
+  .navgroup:first-child { margin-top:0; }
+  .maincol { flex:1; min-width:0; }
+  @media (max-width: 900px) {
+    .layout { flex-direction:column; }
+    .sidenav { position:static; flex-direction:row; flex-wrap:wrap; min-width:0; max-width:none; }
+    .sidenav .pill { width:auto; }
+    .navgroup { width:100%; }
+  }
 </style>
 </head>
 <body>
@@ -161,19 +175,23 @@
 </svg>
 
 <div class="clockbar" id="clockbar"></div>
-<nav class="pillnav" aria-label="Choose what you need">
+<div class="layout">
+<nav class="sidenav" aria-label="Choose what you need">
+  <div class="navgroup">🛒 The Shop</div>
   <button class="pill active" data-go="home" data-tip="Start here — welcome, hours, and the big buttons"><span class="picon">🏠</span><span class="plabel">Home</span></button>
+  <button class="pill priority" data-go="vendors" data-tip="Meet our vendors, find their pages, and sell with us"><span class="picon">🏪</span><span class="plabel">Vendors</span></button>
   <button class="pill" data-go="new" data-tip="New at the shop — gift card holders, Nyomi's cozy pet bag, and Mary Kay with Georgia"><span class="picon">✨</span><span class="plabel">New</span></button>
   <button class="pill" data-go="calendar" data-tip="This week at the Mercantile, plus events coming up"><span class="picon">📅</span><span class="plabel">Calendar</span></button>
   <button class="pill" data-go="pictures" data-tip="Through the Years — real photos of our store, events, vendors, and community"><span class="picon">🖼️</span><span class="plabel">Pictures</span></button>
-  <button class="pill" data-go="vendors" data-tip="Meet our vendors, find their pages, and sell with us"><span class="picon">🏪</span><span class="plabel">Vendors</span></button>
-  <button class="pill" data-go="community" data-tip="Our whole community — NeurodYversity, No Victim Stands Alone, Clear Horizons, and more"><span class="picon">🤝</span><span class="plabel">Community</span></button>
   <button class="pill" data-go="listen" data-tip="The Chill Zone — smooth jazz on WFNU with The Captain &amp; the Empress of Jazz Kimiko"><span class="picon">🎷</span><span class="plabel">Listen</span></button>
   <button class="pill" data-go="visit" data-tip="Hours, address, and what you will find when you come see us"><span class="picon">📍</span><span class="plabel">Visit</span></button>
   <button class="pill" data-go="hello" data-tip="Say hello — message us on Messenger or send an email"><span class="picon">💬</span><span class="plabel">Hello</span></button>
+  <div class="navgroup">🤝 Community</div>
+  <button class="pill" data-go="community" data-tip="Our whole community — NeurodYversity, No Victim Stands Alone, Clear Horizons, and more"><span class="picon">🤝</span><span class="plabel">Community</span></button>
 </nav>
+<div class="maincol">
 <div class="holidaybar" id="holidaybar"></div>
-<p class="pick-note">👆 <strong>Pick a picture above</strong> — every part of our shop lives behind one of these buttons.</p>
+<p class="pick-note">👆 <strong>Pick a picture from the list</strong> — every part of our shop lives behind one of these buttons.</p>
 
 
 <div class="hero view active" id="view-home" data-view="home">
@@ -506,6 +524,8 @@
   <p style="margin-top:10px;">Vendors — send us your Facebook or Instagram link and we will add it here!</p>
 </section>
 
+</div>
+</div>
 <footer>
   <p><strong>Milaca Mercantile</strong> · 115 2nd Ave SW, Milaca, MN 56353</p>
   <p>Powered by NeurodYversity · <a href="https://milaca-mercantile.square.site/">Shop online anytime</a> · <a href="https://m.me/MilacaMercantile">Message us</a></p>
