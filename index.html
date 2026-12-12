@@ -699,8 +699,7 @@
 function showView(v){
   document.querySelectorAll('.view').forEach(function(el){ el.classList.toggle('active', el.getAttribute('data-view')===v); });
   document.querySelectorAll('.pill').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-go')===v); });
-  var t=document.getElementById('content-top');
-  if(t){ window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - 6)); } else { window.scrollTo(0,0); }
+  var el=document.querySelector('.view[data-view="'+v+'"]'); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); }
   try{ history.replaceState(null,'','#'+v); }catch(e){}
 }
 document.querySelectorAll('.pill').forEach(function(p){ p.addEventListener('click', function(){ showView(p.getAttribute('data-go')); }); });
