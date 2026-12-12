@@ -17,7 +17,7 @@
   .topband img { height: 84px; width: auto; max-width: 92%; }
   .logobtn { background: none; border: none; padding: 0; cursor: pointer; border-radius: 10px; }
   .logobtn:hover img, .logobtn:focus-visible img { transform: scale(1.04); filter: drop-shadow(0 2px 6px rgba(201,162,39,.55)); }
-  .logobtn img { transition: transform .15s ease; }
+  .logobtn img { transition: transform .15s ease; mix-blend-mode: multiply; } .puzzle-logo{height:54px;width:auto;vertical-align:middle;mix-blend-mode:multiply;}
   .tagline { font-size: 19px; color: #16294d; font-style: italic; margin-top: 1px; }
   .powered { font-size: 15px; color: #6b5a1e; margin-top: 2px; }
   .weather { position: absolute; top: 14px; right: 16px; background: #16294d; color: #f3d27a; font-size: 19px; font-weight: bold; padding: 10px 16px; border-radius: 999px; border: 2px solid #c9a227; }
@@ -168,7 +168,7 @@
   <div class="weather" id="weather">Milaca, MN · loading weather…</div>
   <button class="logobtn" onclick="showView('home')" title="Home — tap the logo to go back to the start" aria-label="Milaca Mercantile logo — go to the home page"><img id="site-logo" src="logo.png" alt="Milaca Mercantile logo"></button>
   <div class="tagline">Sell Authentic Items From Central Minnesota</div>
-  <div class="powered">Milaca Mercantile is powered by NeurodYversity</div>
+  <div class="powered"><img class="puzzle-logo" src="neurodyversity-puzzle.webp" alt="NeurodYversity puzzle piece logo"> Milaca Mercantile is powered by NeurodYversity</div>
 </div>
 <script>
 /* SEASONAL LOGO RULE (Aki, Dec 6, 2026): the logo adapts to the seasons.
