@@ -756,5 +756,5 @@ document.querySelectorAll('.pill').forEach(function(p){ p.addEventListener('clic
   bar.classList.add('show');
 })();
 </script>
-</body>
+<button id="cat-jazz-christmas" style="position:fixed;right:14px;bottom:14px;z-index:999;background:#16294d;color:#f3d27a;border:2px solid #c9a227;border-radius:999px;padding:12px 18px;font-size:18px;font-weight:bold;">🎷 Cat Jazz Christmas</button><div id="catjazzplayer" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;"></div><script src="https://www.youtube.com/iframe_api"></script><script>var cjPlayer,cjOn=false;function onYouTubeIframeAPIReady(){cjPlayer=new YT.Player('catjazzplayer',{videoId:'zvvUnQloHRM',playerVars:{autoplay:0,loop:1,playlist:'zvvUnQloHRM,ig-UtVdancY,Vb6JYG4tCBE'}});}document.getElementById('cat-jazz-christmas').onclick=function(){if(!cjPlayer)return;if(cjOn){cjPlayer.pauseVideo();this.textContent='🎷 Cat Jazz Christmas';}else{cjPlayer.playVideo();this.textContent='⏸ Cat Jazz Christmas';}cjOn=!cjOn;};</script></body>
 </html>
