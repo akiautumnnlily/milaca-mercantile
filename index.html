@@ -266,12 +266,15 @@
 <section class="view" data-view="visit">
   <h2>Come See Us · Find Something Special</h2>
   <div class="info-grid">
-    <div class="hours-box">
+    <div class="hours-box" style="background:#12442d;color:#fff;border:4px solid #d4af37;">
+      <p style="color:#ffd700;font-size:30px;"><strong>🎄 Holiday Hours 🎄</strong></p>
       <p><strong>115 2nd Ave SW, Milaca, MN 56353</strong></p>
-      <p><strong>Wednesday – Friday:</strong> 10:00 AM – 4:00 PM</p>
-      <p><strong>Saturday:</strong> 10:00 AM – 2:00 PM</p>
-      <p><strong>Sunday – Tuesday:</strong> Closed</p>
-      <p style="margin-top:10px;">The best way to reach us is by message or email — buttons are right at the top of this page.</p>
+      <p>Longer hours until Christmas!</p>
+      <p>Tue Dec 15 • 10 AM–7 PM<br>Wed Dec 16 • 10 AM–7 PM<br>Thu Dec 17 • 10 AM–7 PM<br>Fri Dec 18 • 10 AM–7 PM<br>Sat Dec 19 • 10 AM–6 PM</p>
+      <p>Tue Dec 22 • 10 AM–7 PM<br>Wed Dec 23 • 10 AM–7 PM<br><span style="color:#ffc0c0;">Closed Christmas Eve &amp; Christmas Day</span></p>
+      <p>Sat Dec 26 • 10 AM–2 PM<br>Thu Dec 31 • 10 AM–2 PM<br><span style="color:#ffc0c0;">Closed New Year’s Day</span></p>
+      <img src="logo-christmas.png" alt="Milaca Mercantile festive Christmas logo" style="width:100%;border-radius:12px;border:3px solid #d4af37;margin-top:12px;background:#fff;">
+      <p style="margin-top:10px;font-size:19px;">Regular hours: Wednesday–Friday 10 AM–4 PM, Saturday 10 AM–2 PM.</p>
     </div>
     <div class="card">
       <h3>You Never Know What You Will Find</h3>
@@ -588,7 +591,9 @@
     var d = new Date(monday); d.setDate(monday.getDate() + i);
     var k = key(d), dow = d.getDay();
     var hours, closed = false;
-    if (events[k] && events[k].indexOf('Closed') >= 0) { hours = 'Closed'; closed = true; }
+    var special = {'2026-12-15':'Open 10–7','2026-12-16':'Open 10–7','2026-12-17':'Open 10–7','2026-12-18':'Open 10–7','2026-12-19':'Open 10–6','2026-12-22':'Open 10–7','2026-12-23':'Open 10–7','2026-12-24':'Closed','2026-12-25':'Closed','2026-12-26':'Open 10–2','2026-12-31':'Open 10–2','2027-01-01':'Closed'};
+    if (special[k]) { hours = special[k]; closed = (hours === 'Closed'); }
+    else if (events[k] && events[k].indexOf('Closed') >= 0) { hours = 'Closed'; closed = true; }
     else if (dow === 3 || dow === 4 || dow === 5) hours = 'Open 10\u20134';
     else if (dow === 6) hours = 'Open 10\u20132';
     else { hours = 'Closed'; closed = true; }
