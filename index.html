@@ -17,7 +17,7 @@
   .topband img { height: 84px; width: auto; max-width: 92%; }
   .logobtn { background: none; border: none; padding: 0; cursor: pointer; border-radius: 10px; }
   .logobtn:hover img, .logobtn:focus-visible img { transform: scale(1.04); filter: drop-shadow(0 2px 6px rgba(201,162,39,.55)); }
-  .logobtn img { transition: transform .15s ease; mix-blend-mode: multiply; } .topband img.puzzle-logo{height:30px !important;width:auto;vertical-align:middle;mix-blend-mode:multiply;}
+  .logobtn img { transition: transform .15s ease; mix-blend-mode: multiply; } .topband img.puzzle-logo{height:34px !important;width:auto;vertical-align:middle;mix-blend-mode:normal;}
   .tagline { font-size: 19px; color: #16294d; font-style: italic; margin-top: 1px; }
   .powered { font-size: 15px; color: #6b5a1e; margin-top: 2px; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; text-align:center; }
   .weather { position: absolute; top: 14px; right: 16px; background: #16294d; color: #f3d27a; font-size: 19px; font-weight: bold; padding: 10px 16px; border-radius: 999px; border: 2px solid #c9a227; }
@@ -130,6 +130,59 @@
     .navgroup { width:100%; }
   }
 </style>
+<style>
+/* ---------- Buttons: LEFT-aligned, glowing sparkling baby blue (Aki, Dec 15, 2026) ----------
+   Baby-blue glow like the family Christmas card. Every button on the page
+   (.btn links, .pill nav buttons, the floating Cat Jazz button) gets the same
+   sparkling baby-blue treatment, and every button group hugs the left side. */
+  .btn, .pill, #cat-jazz-christmas {
+    background-color: #a9d7ff !important;
+    background-image:
+      radial-gradient(circle at 16% 28%, rgba(255,255,255,.98) 0 2px, transparent 3.5px),
+      radial-gradient(circle at 82% 22%, rgba(255,255,255,.9) 0 1.6px, transparent 3px),
+      radial-gradient(circle at 64% 74%, rgba(255,255,255,.95) 0 2px, transparent 3.5px),
+      radial-gradient(circle at 34% 82%, rgba(255,255,255,.85) 0 1.4px, transparent 2.8px),
+      radial-gradient(circle at 48% 12%, rgba(255,255,255,.8) 0 1.2px, transparent 2.4px),
+      linear-gradient(135deg, #e8f6ff 0%, #bfe3ff 35%, #93ccff 72%, #d6f0ff 100%) !important;
+    color: #10315e !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 14px rgba(147,204,255,.95), 0 0 32px rgba(120,185,255,.55), inset 0 0 12px rgba(255,255,255,.75) !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,.65);
+    animation: btnsparkle 2.8s ease-in-out infinite;
+  }
+  @keyframes btnsparkle {
+    0%, 100% { box-shadow: 0 0 12px rgba(147,204,255,.85), 0 0 26px rgba(120,185,255,.45), inset 0 0 10px rgba(255,255,255,.65); }
+    50% { box-shadow: 0 0 20px rgba(170,216,255,1), 0 0 42px rgba(120,185,255,.7), inset 0 0 16px rgba(255,255,255,.95); }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn, .pill, #cat-jazz-christmas { animation: none; } }
+  .btn:hover, .btn:focus-visible, .pill:hover, .pill:focus-visible, #cat-jazz-christmas:hover {
+    box-shadow: 0 0 24px rgba(170,216,255,1), 0 0 48px rgba(120,185,255,.8), inset 0 0 16px rgba(255,255,255,.95) !important;
+    border-color: #ffffff !important;
+  }
+  .pill { align-items: flex-start; text-align: left; }
+  .pill .plabel { color: #10315e !important; }
+  .pill.active {
+    background-image:
+      radial-gradient(circle at 16% 28%, rgba(255,255,255,.98) 0 2px, transparent 3.5px),
+      radial-gradient(circle at 82% 22%, rgba(255,255,255,.9) 0 1.6px, transparent 3px),
+      radial-gradient(circle at 64% 74%, rgba(255,255,255,.95) 0 2px, transparent 3.5px),
+      linear-gradient(135deg, #cdeaff 0%, #8ec9ff 45%, #5fb2ff 100%) !important;
+    outline: 3px solid #ffffff;
+    box-shadow: 0 0 22px rgba(147,204,255,1), 0 0 44px rgba(95,178,255,.75), inset 0 0 14px rgba(255,255,255,.85) !important;
+  }
+  .pill.active .plabel { color: #0b2a52 !important; }
+  .sidenav .pill.priority { background-color: #a9d7ff !important; border: 3px solid #ffffff !important; }
+  #cat-jazz-christmas { left: 14px !important; right: auto !important; }
+  .logobtn:hover img, .logobtn:focus-visible img { filter: drop-shadow(0 2px 8px rgba(120,185,255,.9)); }
+  /* Left alignment for every button group, including ones centered by inline styles */
+  .topband { text-align: left; }
+  .powered { justify-content: flex-start; text-align: left; }
+  .clockbar { justify-content: flex-start; text-align: left; }
+  .hero-grid > div, .hero-grid div[style*="text-align:center"] { text-align: left !important; }
+  p[style*="text-align:center"] { text-align: left !important; }
+  .buttons, .contact-btns { text-align: left !important; }
+  .buttons .btn, .contact-btns .btn { margin: 6px 8px 6px 0; }
+</style>
 </head>
 <body>
 
@@ -168,7 +221,7 @@
   <div class="weather" id="weather">Milaca, MN · loading weather…</div>
   <button class="logobtn" onclick="showView('home')" title="Home — tap the logo to go back to the start" aria-label="Milaca Mercantile logo — go to the home page"><img id="site-logo" src="logo.png" alt="Milaca Mercantile logo"></button>
   <div class="tagline">Sell Authentic Items From Central Minnesota</div>
-  <div class="powered"><img class="puzzle-logo" src="neurodyversity-puzzle.webp" alt="NeurodYversity puzzle piece logo"> Milaca Mercantile is powered by NeurodYversity</div>
+  <div class="powered"><img class="puzzle-logo" src="neurodyversity-logo.png" alt="NeurodYversity logo — blue N shield inside a puzzle piece"> Milaca Mercantile is powered by NeurodYversity</div>
 </div>
 <script>
 /* SEASONAL LOGO RULE (Aki, Dec 6, 2026): the logo adapts to the seasons.
@@ -482,6 +535,7 @@
     </div>
     <div class="card">
       <h3>NeurodYversity™</h3>
+      <p><img src="neurodyversity-logo.png" alt="NeurodYversity logo — blue N shield inside a puzzle piece" style="height:84px;width:auto;display:block;margin:4px 0 10px;"></p>
       <p>The nonprofit that powers Milaca Mercantile — building inclusive, intergenerational communities that recognize and uplift the unique talents, perspectives, and needs of neurodiverse individuals and their families.</p>
       <p style="margin-top:12px;"><a class="btn btn-gold" href="https://www.facebook.com/profile.php?id=61567886429641">Visit the Page</a></p>
     </div>
