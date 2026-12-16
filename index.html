@@ -14,7 +14,7 @@
   @media (max-width: 900px) { .tendril { display: none; } }
   .wrap { position: relative; z-index: 2; max-width: 1560px; margin: 0 auto; }
   .topband { position: relative; background: rgba(255,255,255,0.5); text-align: center; padding: 6px 16px 0; }
-  .topband img { height: 84px; width: auto; max-width: 92%; }
+  .topband img { height: 104px; width: auto; max-width: 92%; }
   .logobtn { background: none; border: none; padding: 0; cursor: pointer; border-radius: 10px; }
   .logobtn:hover img, .logobtn:focus-visible img { transform: scale(1.04); filter: drop-shadow(0 2px 6px rgba(201,162,39,.55)); }
   .logobtn img { transition: transform .15s ease; mix-blend-mode: multiply; } .topband img.puzzle-logo{height:34px !important;width:auto;vertical-align:middle;mix-blend-mode:normal;}
@@ -182,6 +182,10 @@
   p[style*="text-align:center"] { text-align: left !important; }
   .buttons, .contact-btns { text-align: left !important; }
   .buttons .btn, .contact-btns .btn { margin: 6px 8px 6px 0; }
+  /* Top logo ONLY: centered and a little bigger (Aki, Dec 16, 2026).
+     Every other button above stays left-aligned in glowing baby blue. */
+  .topband .logobtn { display: block; width: fit-content; margin: 0 auto; }
+  .topband #site-logo { height: 104px; width: auto; }
 </style>
 </head>
 <body>
