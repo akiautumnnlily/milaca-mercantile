@@ -189,6 +189,18 @@
   .topband #site-logo { height: 200px; width: auto; max-width: 92vw; }
   @media (max-width: 700px) { .topband #site-logo { height: 160px; } }
   .topband .tagline { display: block; text-align: center; margin-left: auto; margin-right: auto; font-size: 22px; }
+  /* Online Shopping view (Aki, Dec 16, 2026): categories at the TOP, logos
+     blended into the blue, landscaped wide layout, Shop Now button only. */
+  .shopband { background: linear-gradient(135deg, #e8f6ff 0%, #bfe3ff 45%, #93ccff 100%); border: 3px solid #ffffff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 0 18px rgba(147,204,255,.85); margin-bottom: 8px; }
+  .shopband .shoplogos { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  .shopband .shoplogos img.blend { mix-blend-mode: multiply; }
+  .catgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 6px; }
+  @media (max-width: 900px) { .catgrid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .catgrid { grid-template-columns: 1fr; } }
+  .catgrid .btn { margin: 0; text-align: center; font-size: 20px; padding: 12px 14px; }
+  /* Become a Vendor: smaller and more centered (Aki, Dec 16, 2026) */
+  p.become-vendor { text-align: center !important; }
+  p.become-vendor .big-link { font-size: 19px; }
 </style>
 </head>
 <body>
@@ -252,6 +264,7 @@
 <nav class="sidenav" aria-label="Choose what you need">
   <div class="navgroup">🛒 The Shop</div>
   <button class="pill active" data-go="home" data-tip="Start here — welcome, hours, and the big buttons"><span class="picon">🏠</span><span class="plabel">Home</span></button>
+  <button class="pill" data-go="shop" data-tip="Online Shopping — every category at the top, then push Shop Now"><span class="picon">🛍️</span><span class="plabel">Online Shopping</span></button>
   <button class="pill priority" data-go="vendors" data-tip="Meet our vendors, find their pages, and sell with us"><span class="picon">🏪</span><span class="plabel">Vendors</span></button>
   <button class="pill" data-go="new" data-tip="New at the shop — gift card holders, Nyomi's cozy pet bag, and Mary Kay with Georgia"><span class="picon">✨</span><span class="plabel">New</span></button>
   <button class="pill" data-go="calendar" data-tip="This week at the Mercantile, plus events coming up"><span class="picon">📅</span><span class="plabel">Calendar</span></button>
@@ -274,7 +287,7 @@
       <h1>Welcome to Milaca Mercantile</h1>
       <p>Discover a curated local marketplace at 115 2nd Ave SW in downtown Milaca. We bring together local merchants and artisans to create a welcoming community hub for all — handmade items, antiques, and local goods you will not find anywhere else.</p>
       <div style="background:#16294d;color:#fdfaf2;border:3px solid #c9a227;border-radius:14px;padding:18px;margin:16px auto;max-width:900px;text-align:center;"><h3 style="color:#f3d27a;font-size:28px;">💛 Donation Goal: Open 6 Days a Week</h3><p>Help support NeurodYversity programs and our community so Milaca Mercantile can be open <strong>6 days per week</strong>.</p><div style="background:#fff;border-radius:999px;height:34px;overflow:hidden;margin:14px 0;"><div style="background:#c9a227;height:100%;width:0.04%;"></div></div><p><strong>$10 raised of $24,000 goal</strong></p><p><a class="btn btn-gold" href="https://milaca-mercantile.square.site/product/donate-to-neurodyversity/6VZDN43KMSCDREEJPCMOK4W2">Donate Today</a></p><p style="font-size:16px;">NeurodYversity is a 501(c)(3), EIN 84-4805604. Gifts are tax-deductible.</p><p style="font-size:13px;">All donations go to this NeurodYversity fundraiser.</p></div><div class="buttons">
-        <a class="btn btn-gold" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Shop Online</a>
+        <a class="btn btn-gold" href="#shop" onclick="showView('shop');return false;">🛍️ Online Shopping</a>
         <a class="btn btn-gold" href="https://app.squareup.com/gift/MLD9QCK6E0BPD/order">🎁 Buy a Gift Card</a>
         <a class="btn btn-msg" href="https://m.me/MilacaMercantile">💬 Message Us</a>
         <a class="btn btn-outline" href="mailto:milacamercantile2ndave@gmail.com">✉️ Email Us</a>
@@ -283,6 +296,53 @@
   </div>
 </div>
 
+
+
+<section class="view" data-view="shop">
+  <h2>🛍️ Online Shopping</h2>
+  <div class="shopband">
+    <div class="shoplogos">
+      <img class="blend" src="logo.png" alt="Milaca Mercantile logo" style="height:104px;width:auto;">
+      <img src="neurodyversity-logo.png" alt="NeurodYversity logo — blue N shield inside a puzzle piece" style="height:84px;width:auto;">
+      <img class="blend" src="nvsa-logo.jpg" alt="No Victim Stands Alone logo" style="height:104px;width:auto;">
+    </div>
+    <p style="margin-top:10px;">Milaca Mercantile is powered by <strong>NeurodYversity</strong>, with <strong>No Victim Stands Alone</strong> — every purchase has a purpose.</p>
+  </div>
+  <h3 class="gtitle">Shop by Category — all of our categories, right at the top</h3>
+  <div class="catgrid">
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Boots</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Candles</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Christmas Gifts</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Country Kitchen</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Country Racing and Snowmobile</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Crystals and Minnesota Agates</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Hair Jewelry and Viking Style</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Hunting Gifts</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Ice Fishing Gifts</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Kawaii / Cute Gifts</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Mens Watches</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Minnesota Winter Car Accessories</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Neis Fashions</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Netherlands Sweaters</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Northwoods Home Decor</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Overalls</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Pet Items</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Sensory and School Helps</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Snacks</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Sterling Silver Rings</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Tactical Advanced</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Tiaras</a>
+      <a class="btn" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG">Winter Accessories</a>
+  </div>
+  <p style="margin-top:14px;"><a class="btn btn-gold" href="https://milaca-mercantile.square.site/shop/milaca-mercantile/4ARHWAK6SKNMMOX6P2XLW2QG" style="font-size:26px;">🛒 Shop Now</a></p>
+  <p>Just push <strong>Shop Now</strong> — it takes you straight to our online store. That is the only button you need.</p>
+  <h3 class="gtitle">🏠 Local Pick Up Only</h3>
+  <div class="card" style="max-width:640px;">
+    <p><img src="andyteri-ornate-mirror.jpg" alt="AndyTeri — Beautiful Ornate Mirror, $100, one-of-a-kind statement piece" style="width:100%;height:auto;border-radius:10px;border:3px solid #c9a227;display:block;margin:4px 0 10px;"></p>
+    <h3>Beautiful Ornate Mirror — AndyTeri · $100</h3>
+    <p>A one-of-a-kind statement piece, available <strong>for local pick up only</strong> at the shop — 115 2nd Ave SW, Milaca, MN 56353. It is <strong>not sold online</strong> and we do not ship it. Come see it in person!</p>
+  </div>
+</section>
 
 <section class="view" data-view="new">
   <h2>🎁 New at the Shop — Super-Cute Gift Card Holders!</h2>
@@ -439,6 +499,12 @@
       <figcaption><strong>Dressed for the Holidays</strong>Our storefront, all dressed up for the season.</figcaption>
     </figure>
   </div>
+  <h3 class="gtitle">🦋 Catie and Her Diamond Dot Art</h3>
+  <div class="photos">
+    <img src="catie-diamond-art.jpg" alt="Catie holding her butterfly diamond dot art at Milaca Mercantile">
+    <img src="catie-butterfly-glasses.jpg" alt="Catie smiling, wearing glasses with a sparkling butterfly jewel">
+  </div>
+  <p><strong>Catie's dream:</strong> Catie dreams of becoming a food industry professional. She is graduating soon from Foley's 18-to-22 program, and here at the Mercantile she has opened and closed the shop by herself, learned the till, and earns about $125 a month doing work she loves — one step at a time toward her dream.</p>
   <div class="cards">
     <div class="card">
       <h3>💛 “She ain't failing, she's thriving.”</h3>
@@ -544,6 +610,7 @@
     </div>
     <div class="card">
       <h3>Sew Sweet By Ajna</h3>
+      <p><img src="ajna-portrait.jpg" alt="Ajna — Foley Falcons, Class of 2027 portrait" style="width:100%;max-width:320px;height:auto;border-radius:10px;border:3px solid #c9a227;display:block;margin:4px 0 10px;"></p>
       <p>Beautiful handmade quilts by Ajna, a Foley High School senior who learned quilting through intergenerational learning in our community — and now sells her work right here at the Mercantile.</p>
       <p style="margin-top:12px;"><a class="btn btn-gold" href="https://www.facebook.com/profile.php?id=61565758464170">Visit the Page</a></p>
     </div>
@@ -564,7 +631,7 @@
 <section class="view" data-view="vendors">
   <h2>Want to Sell With Us?</h2>
   <p>We welcome local makers, artists, collectors, and small businesses. Vendor spaces are available, with a special rate for Foley and Milaca high school students.</p>
-  <p style="margin-top:12px;"><a class="big-link" href="https://muse.ai/s/milaca-mercantile-vendor-sign-up-xmxz6xp42m3spxm/9S55cnmhN54SrCgjiUGDsB1RgYVdgic4d06TLhw71H8">Become a vendor — sign up here</a></p>
+  <p class="become-vendor" style="margin-top:10px;"><a class="big-link" href="https://muse.ai/s/milaca-mercantile-vendor-sign-up-xmxz6xp42m3spxm/9S55cnmhN54SrCgjiUGDsB1RgYVdgic4d06TLhw71H8">Become a vendor — sign up here</a></p>
 </section>
 
 <section class="view" data-view="hello">
