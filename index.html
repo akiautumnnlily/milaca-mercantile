@@ -182,10 +182,13 @@
   p[style*="text-align:center"] { text-align: left !important; }
   .buttons, .contact-btns { text-align: left !important; }
   .buttons .btn, .contact-btns .btn { margin: 6px 8px 6px 0; }
-  /* Top logo ONLY: centered and a little bigger (Aki, Dec 16, 2026).
-     Every other button above stays left-aligned in glowing baby blue. */
+  /* Top logo ONLY: MUCH bigger and centered (Aki, Dec 16, 2026) — almost
+     taking over a large part of the top. Every other button above stays
+     left-aligned in glowing baby blue. Tagline centered directly under it. */
   .topband .logobtn { display: block; width: fit-content; margin: 0 auto; }
-  .topband #site-logo { height: 104px; width: auto; }
+  .topband #site-logo { height: 200px; width: auto; max-width: 92vw; }
+  @media (max-width: 700px) { .topband #site-logo { height: 160px; } }
+  .topband .tagline { display: block; text-align: center; margin-left: auto; margin-right: auto; font-size: 22px; }
 </style>
 </head>
 <body>
@@ -676,7 +679,7 @@
     ['Pacific/Honolulu', 'Hawaii']
   ];
   function parts(tz) {
-    var f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: false });
+    var f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: 'numeric', hour12: false });
     var p = {};
     f.formatToParts(new Date()).forEach(function (x) { p[x.type] = parseInt(x.value, 10); });
     if (p.hour === 24) p.hour = 0;
@@ -686,14 +689,13 @@
     return '<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23" fill="#fdf6dd" stroke="#c9a227" stroke-width="2.5"/>' +
       '<line id="' + id + 'h" x1="25" y1="25" x2="25" y2="14" stroke="#16294d" stroke-width="3.4" stroke-linecap="round"/>' +
       '<line id="' + id + 'm" x1="25" y1="25" x2="25" y2="9" stroke="#16294d" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<line id="' + id + 's" x1="25" y1="25" x2="25" y2="8" stroke="#a63d50" stroke-width="1.2" stroke-linecap="round"/>' +
       '<circle cx="25" cy="25" r="2.4" fill="#c9a227"/></svg>';
   }
   function tick() {
     var el = document.getElementById('clockbar');
     if (!el) return;
     var dateOpts = { timeZone: 'America/Chicago', weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
-    var timeOpts = { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', second: '2-digit' };
+    var timeOpts = { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' };
     var main = new Intl.DateTimeFormat('en-US', dateOpts).format(new Date()) + ' \u00B7 ' +
       new Intl.DateTimeFormat('en-US', timeOpts).format(new Date()) + ' Central';
     if (!el.getAttribute('data-built')) {
@@ -706,9 +708,9 @@
     }
     zones.forEach(function (z, i) {
       var p = parts(z[0]);
-      var sa = p.second * 6, ma = p.minute * 6 + p.second * 0.1, ha = (p.hour % 12) * 30 + p.minute * 0.5;
-      var s = document.getElementById('ac' + i + 's'), m = document.getElementById('ac' + i + 'm'), h = document.getElementById('ac' + i + 'h');
-      if (s) { s.setAttribute('transform', 'rotate(' + sa + ' 25 25)'); m.setAttribute('transform', 'rotate(' + ma + ' 25 25)'); h.setAttribute('transform', 'rotate(' + ha + ' 25 25)'); }
+      var ma = p.minute * 6, ha = (p.hour % 12) * 30 + p.minute * 0.5;
+      var m = document.getElementById('ac' + i + 'm'), h = document.getElementById('ac' + i + 'h');
+      if (m) { m.setAttribute('transform', 'rotate(' + ma + ' 25 25)'); h.setAttribute('transform', 'rotate(' + ha + ' 25 25)'); }
     });
   }
   tick();
