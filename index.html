@@ -202,6 +202,23 @@
   /* Become a Vendor: smaller and more centered (Aki, Dec 16, 2026) */
   p.become-vendor { text-align: center !important; }
   p.become-vendor .big-link { font-size: 19px; }
+  /* Aki's Cool Finds view (Dec 17, 2026): featured affiliate finds, kept
+     clearly SEPARATE from the Square store listings. Disclosure sits at the
+     top, before any link (FTC). Large text/buttons, buttons left, baby blue
+     like the rest of the site. */
+  .finds-disclosure { background: #fff8e1; border: 3px solid #c9a227; border-radius: 14px; padding: 18px 22px; margin: 14px 0 6px; font-size: 20px; }
+  .finds-separate { background: #16294d; color: #f3d27a; border: 3px solid #c9a227; border-radius: 14px; padding: 14px 20px; margin: 12px 0; font-size: 22px; font-weight: bold; text-align: left; }
+  .finds-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 12px 0 6px; }
+  @media (max-width: 1000px) { .finds-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .finds-grid { grid-template-columns: 1fr; } }
+  .find-card { background: #ffffff; border: 2px solid #c9a227; border-radius: 12px; padding: 16px 18px; text-align: left; }
+  .find-card img { width: 100%; height: auto; border-radius: 10px; border: 2px solid #c9a227; display: block; margin-bottom: 10px; }
+  .find-card h4 { font-size: 23px; color: #16294d; margin-bottom: 4px; }
+  .find-card .find-price { font-size: 19px; color: #6b5a1e; margin-bottom: 6px; }
+  .find-card .find-blurb { font-size: 20px; font-style: italic; margin-bottom: 10px; }
+  .find-card .btn { font-size: 21px; margin: 4px 0 0; }
+  .finds-soon { background: #ffffff; border: 2px dashed #c9a227; border-radius: 12px; padding: 16px 20px; font-size: 21px; margin: 10px 0 4px; text-align: left; }
+  .finds-sample-tag { display: inline-block; background: #16294d; color: #f3d27a; font-size: 15px; font-weight: bold; border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -266,6 +283,7 @@
   <div class="navgroup">🛒 The Shop</div>
   <button class="pill active" data-go="home" data-tip="Start here — welcome, hours, and the big buttons"><span class="picon">🏠</span><span class="plabel">Home</span></button>
   <button class="pill" data-go="shop" data-tip="Online Shopping — every category at the top, then push Shop Now"><span class="picon">🛍️</span><span class="plabel">Online Shopping</span></button>
+  <button class="pill" data-go="coolfinds" data-tip="Aki's Cool Finds — things Aki loves at other stores; featured finds, sold by the retailer"><span class="picon">✨</span><span class="plabel">Cool Finds</span></button>
   <button class="pill priority" data-go="vendors" data-tip="Meet our vendors, find their pages, and sell with us"><span class="picon">🏪</span><span class="plabel">Vendors</span></button>
   <button class="pill" data-go="new" data-tip="New at the shop — gift card holders, Nyomi's cozy pet bag, and Mary Kay with Georgia"><span class="picon">✨</span><span class="plabel">New</span></button>
   <button class="pill" data-go="calendar" data-tip="This week at the Mercantile, plus events coming up"><span class="picon">📅</span><span class="plabel">Calendar</span></button>
@@ -343,6 +361,59 @@
     <h3>Beautiful Ornate Mirror — AndyTeri · $100</h3>
     <p>A one-of-a-kind statement piece, available <strong>for local pick up only</strong> at the shop — 115 2nd Ave SW, Milaca, MN 56353. It is <strong>not sold online</strong> and we do not ship it. Come see it in person!</p>
   </div>
+</section>
+
+<section class="view" data-view="coolfinds">
+  <h2>✨ Aki's Cool Finds</h2>
+  <div class="shopband">
+    <p style="font-size:23px;">These are things <strong>Aki thinks are cool</strong> — her picks, in her voice, with her 2 cents. Shopping through these links <strong>supports the dreams of the people in our community</strong> at Milaca Mercantile and NeurodYversity.</p>
+  </div>
+  <p class="finds-separate">⭐ Featured Finds — sold by the retailer, not Milaca Mercantile. Finds are featured, not stocked: the button on each Find takes you to that retailer's own store to buy it there. Our own store items live under Online Shopping.</p>
+  <div class="finds-disclosure">
+    <p>✨ <strong>About these links:</strong> Cool Finds are products Aki loves at other stores. As an affiliate, we earn a commission on qualifying purchases made through these links, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Prices shown were checked on the date under each Find and can change. Thank you — shopping Aki's Finds directly supports the dreams of the people in our community.</p>
+  </div>
+
+  <!-- FIND CARD TEMPLATE (copy one per product when a real affiliate link exists —
+       do NOT invent products, prices, or links):
+  <div class="find-card">
+    <img src="FIND-PHOTO.jpg" alt="PRODUCT NAME">
+    <h4>PRODUCT NAME</h4>
+    <p class="find-price">About $X at RETAILER — price checked MONTH DAY, YEAR; prices change.</p>
+    <p class="find-blurb">Aki's 2 cents: WHY IT IS COOL, in Aki's own words.</p>
+    <p><a class="btn" href="AFFILIATE-LINK">See it at RETAILER →</a></p>
+  </div>
+  -->
+
+  <h3 class="gtitle">🧲 Pocket Finds</h3>
+  <div class="finds-soon">✨ <strong>First finds coming soon</strong> — Aki is picking the first Pocket Finds now. Check back!</div>
+
+  <h3 class="gtitle">🍳 Home &amp; Country Kitchen</h3>
+  <div class="finds-soon">✨ <strong>First finds coming soon</strong> — Aki is picking the first Home &amp; Country Kitchen Finds now. Check back!</div>
+
+  <h3 class="gtitle">🔮 Crystals &amp; Stones</h3>
+  <div class="finds-soon">✨ <strong>First finds coming soon</strong> — Aki is picking the first Crystals &amp; Stones Finds now. Check back!</div>
+
+  <h3 class="gtitle">🕰️ Vintage &amp; Antique</h3>
+  <div class="finds-soon">✨ <strong>First finds coming soon</strong> — Aki is picking the first Vintage &amp; Antique Finds now. Check back!</div>
+
+  <h3 class="gtitle">🧩 Sensory &amp; School Helps</h3>
+  <div class="finds-soon">✨ <strong>First finds coming soon</strong> — Aki is picking the first Sensory &amp; School Helps Finds now. Check back!</div>
+
+  <h3 class="gtitle">🎁 Gifts</h3>
+  <div class="finds-soon">✨ <strong>First finds coming soon</strong> — Aki is picking the first Gift Finds now. Check back!</div>
+
+  <h3 class="gtitle">How a Find will look</h3>
+  <div class="finds-grid">
+    <div class="find-card" aria-label="Sample Find card showing the layout only">
+      <span class="finds-sample-tag">SAMPLE — layout only, not a real product</span>
+      <h4>[Product name]</h4>
+      <p class="find-price">About $[price] at [retailer] — price checked [date]; prices change.</p>
+      <p class="find-blurb">Aki's 2 cents: [why Aki thinks it is cool, in her own words].</p>
+      <p><span class="btn" aria-disabled="true">See it at the retailer → (link coming soon)</span></p>
+    </div>
+  </div>
+
+  <p style="margin-top:16px; font-size:19px;">As an affiliate, we earn a commission on qualifying purchases — at no extra cost to you. Thank you for supporting our community's dreams.</p>
 </section>
 
 <section class="view" data-view="new">
