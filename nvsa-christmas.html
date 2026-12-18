@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Christmas Card from No Victim Stands Alone</title>
+<style>
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; background:#241033; color:#fdf6e3; text-align:center; padding:30px 16px 60px; }
+  .escape { position:fixed; top:10px; right:10px; z-index:99; background:#e8dff5; color:#4a1a6b; font-weight:bold; font-size:17px; padding:12px 18px; border-radius:999px; text-decoration:none; box-shadow:0 3px 10px rgba(0,0,0,.5); }
+  h1 { color:#f5c542; font-size:36px; line-height:1.25; margin:16px auto 4px; max-width:680px; }
+  .sub { font-size:22px; color:#d9b3ff; margin:6px auto 20px; }
+  p.msg { font-size:21px; line-height:1.6; max-width:660px; margin:14px auto; }
+  h2 { color:#f5c542; font-size:29px; margin:38px auto 8px; max-width:660px; }
+  .hint { font-size:18px; color:#e8d9a0; margin-bottom:18px; }
+  .qa { max-width:660px; margin:14px auto; text-align:left; }
+  .qbtn { width:100%; background:linear-gradient(180deg,#4a1a6b,#33134d); color:#ffe27a; border:2px solid #f5c542; border-radius:16px; padding:20px; font-size:22px; font-weight:bold; font-family:Georgia,serif; cursor:pointer; line-height:1.45; text-align:left; }
+  .ans { display:none; background:#fdf6e3; color:#2a1240; border-radius:0 0 16px 16px; padding:20px 22px; font-size:20px; line-height:1.6; margin-top:-8px; }
+  .ans.open { display:block; }
+  .ask { max-width:660px; margin:34px auto 0; background:rgba(245,197,66,.12); border:2px solid #f5c542; border-radius:18px; padding:24px 22px; }
+  .ask p { font-size:22px; line-height:1.6; margin:8px 0; }
+  .donate { display:inline-block; margin-top:26px; background:linear-gradient(180deg,#ffe27a,#f5c542); color:#241033; font-size:24px; font-weight:bold; padding:18px 34px; border-radius:999px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.45); }
+  .sign { margin-top:36px; font-size:21px; line-height:1.6; }
+  .foot { margin-top:26px; font-size:16px; color:#cbb3e8; line-height:1.6; }
+  .dove { font-size:44px; }
+</style>
+</head>
+<body>
+<a class="escape" href="https://www.google.com">Escape Now ✕</a>
+
+<div class="dove">🕊️ ✨ 🎄</div>
+<h1>A Christmas Card from<br>No Victim Stands Alone</h1>
+<p class="sub">For advocates, for victims, and for the children watching —<br>you are not forgotten this Christmas.</p>
+
+<p class="msg">This Christmas, we hold close every victim who stood in a courtroom feeling invisible, every advocate who stood beside them, and every child who is learning what justice means by watching how the grown-ups are treated.</p>
+<p class="msg">We believe justice should protect the harmed — not only the accused. And this Christmas, we are asking the questions out loud.</p>
+
+<h2>🎁 Questions We Are Asking This Christmas</h2>
+<p class="hint">Tap each question to open the answer.</p>
+
+<div class="qa">
+  <button class="qbtn" onclick="toggle(this)">❓ Why can a defendant ask the courts for a brand-new trial — while a victim cannot ask for the same?</button>
+  <div class="ans">Because when this nation's founding documents and Bill of Rights were written in the 1790s, they were written to protect individuals from the power of the government — not to protect one person from harm done by another. The defendant's rights were written in, and they are treated as untouchable. The victim's rights were never written in at all.</div>
+</div>
+
+<div class="qa">
+  <button class="qbtn" onclick="toggle(this)">❓ In the 1700s, what did the law say a married woman was?</button>
+  <div class="ans">Under the old rule called coverture, a wife had no separate legal existence of her own. Her property, her wages, and her legal voice belonged to her husband. America inherited those rules from England — and pieces of them shaped women's lives for generations.</div>
+</div>
+
+<div class="qa">
+  <button class="qbtn" onclick="toggle(this)">❓ Were women always allowed to sit on juries and help decide cases?</button>
+  <div class="ans">No. Women were kept off juries across much of America well into the 1900s — in some places into the 1970s. The justice system was built for centuries without women's voices in the room, and in many ways it still carries that shape today.</div>
+</div>
+
+<div class="qa">
+  <button class="qbtn" onclick="toggle(this)">❓ Some of these rules have roots reaching back 500 years and more. Why have they never truly been revisited for victims?</button>
+  <div class="ans">Because change only comes when people ask — together, and out loud. Old rules survive when no one is allowed to question them. This Christmas, we are questioning them. A system written in the 1700s can be rewritten by a country that decides victims count too.</div>
+</div>
+
+<div class="ask">
+  <p><strong>Our Christmas wish is simple:</strong></p>
+  <p>An overhaul of the laws and tactics that leave victims unprotected — in domestic violence hearings, in law enforcement responses, and in every courtroom in the United States. Write the victims in.</p>
+  <p><em>It's got to be real.</em></p>
+  <a class="donate" href="https://square.link/u/KMSHo3Bf">💜 Support No Victim Stands Alone</a>
+</div>
+
+<p class="sign">With love and resolve this Christmas,<br><strong>Aki Hughes-Polk</strong><br>Founder, No Victim Stands Alone</p>
+
+<p class="foot">No Victim Stands Alone · An initiative of NeurodYversity, a 501(c)(3) nonprofit · Milaca, Minnesota<br>If you are in danger, call 911. You are not alone.</p>
+
+<script>
+function toggle(btn){ var a = btn.nextElementSibling; a.classList.toggle('open'); }
+</script>
+</body>
+</html>
