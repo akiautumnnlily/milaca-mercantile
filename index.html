@@ -126,7 +126,10 @@
   @keyframes wxfall { to { transform:translateY(108vh); } }
 
   .layout { display:flex; gap:20px; align-items:flex-start; }
-  .sidenav { position:sticky; top:12px; display:flex; flex-direction:column; gap:9px; min-width:216px; max-width:216px; }
+  .sidenav { position:sticky; top:12px; display:flex; flex-direction:column; gap:9px; min-width:216px; max-width:216px; max-height:calc(100vh - 24px); overflow-y:auto; padding-right:6px; scrollbar-width:thin; scrollbar-color:#c9a227 #fdf6e3; }
+  .sidenav::-webkit-scrollbar { width:10px; }
+  .sidenav::-webkit-scrollbar-track { background:#fdf6e3; }
+  .sidenav::-webkit-scrollbar-thumb { background:#c9a227; border-radius:6px; }
   .sidenav .pill { width:100%; justify-content:flex-start; }
   .sidenav .pill.priority { border:3px solid #c9a227; background:#fff8e1; box-shadow:0 0 0 3px rgba(201,162,39,.35); }
   .navgroup { font-family:Georgia,'Times New Roman',serif; font-weight:700; color:#16294d; font-size:17px; margin:10px 2px 1px; border-bottom:2px solid #c9a227; padding-bottom:3px; }
